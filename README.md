@@ -1,4 +1,4 @@
-﻿# 📈 Cripto Ticker Pro API • Inteligência e Preços de Criptoativos Anycast
+# 📈 Cripto Ticker Pro API • Inteligência e Preços de Criptoativos Anycast
 
 > **API e SDK de Criptoativos alimentada por fontes reais (CoinGecko com Câmbio Oficial BCB PTAX, Alternative.me Fear & Greed, Mempool.space e Ethereum RPC). Zero dados inventados na borda Cloudflare Anycast.**
 
@@ -78,3 +78,14 @@ node test.js
 ## 📄 Licença
 
 Distribuído sob licença **MIT**.
+
+## Estado e fonte (2026-12-15)
+
+- Preços dependem de chave CoinGecko **no servidor**
+  (`COINGECKO_API_KEY`); sem ela as rotas de mercado respondem 503
+  `CHAVE_NAO_CONFIGURADA`. Fear & Greed (alternative.me), taxas BTC
+  (mempool.space), gas ETH (RPC público) e PTAX (BCB) têm atribuição no
+  código. Sem chave obrigatória para o chamador; cota gratuita por IP
+  (chave do chamador não eleva plano); escrita recusada (405).
+- Worker ainda não publicado; publicar exige decisão sobre chave/plano
+  CoinGecko e sobre duplicar parte de `cotacoes-pro`.
